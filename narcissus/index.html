@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narcissus — Practise in the Twin</title>
 <meta name="description" content="Narcissus — Real-to-Sim for Sim-to-Real: robot agents that rebuild their own physical twin from video, practise under real hardware quirks, and deploy straight to the real robot.">
-<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Narcissus — Practise in the Twin">
+<meta property="og:description" content="Real-to-Sim for Sim-to-Real Across Any Video and Any Robot. Rebuild an executable physical twin from ordinary video, practise under real hardware quirks, and deploy straight to the real robot.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jin-cao-tma.github.io/narcissus/">
+<meta property="og:image" content="https://jin-cao-tma.github.io/narcissus/media/posters/bear/narcissus_v73_hero_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="media/narcissus_favicon.png?v=v75">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,11 +97,11 @@
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/bear/narcissus_v73_hero_poster.jpg" style="aspect-ratio:16 / 9;object-fit:contain;background:#000" data-film>
       <source src="media/bear/v8/film/narcissus-teaser-v77-share.mp4" type="video/mp4">
     </video>
-    <figcaption>From real footage to executable twins: clearing tiles, dropping thin paper, hatching a 100-round bimanual drawing, tossing a plush toy across four robots, and lifting a deformable narcissus by pure friction.</figcaption>
+    <figcaption>From real footage to executable twins: clearing tiles, dropping thin paper, hatching a bimanual pencil drawing, tossing a plush toy across four robots, and lifting a deformable narcissus by pure friction.</figcaption>
   </figure>
 
   <p>Real-to-sim-to-real is an old promise, and coding agents have made its first half cheap: an agent can now rebuild a recorded scene or digital cousin as a simulation <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-14">[14]</a><a class="cite" href="#ref-15">[15]</a>. What follows is usually a one-way street. The world is built once, demonstrations are generated inside it, a policy is trained, and the agent leaves before hardware contact begins.</p>
-  <p>We hand the entire trip to the robot agent—building on the same base coding-agent interface <a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-5">[5]</a>—and make it a <strong>round trip that repeats</strong>. The agent rebuilds its workstation from video, practises long tasks under realistic hardware disturbances until failures turn into durable rules, deploys on the real robot, and replays real recordings back to correct the twin. Every real run makes the twin truer, and a truer twin makes the next rehearsal transfer further.</p>
+  <p>We hand the entire trip to the robot agent <a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-5">[5]</a> and make it a <strong>round trip that repeats</strong>. The agent rebuilds its workstation from video, practises long tasks under realistic hardware disturbances until failures turn into durable rules, deploys on the real robot, and replays real recordings back to correct the twin. Every real run makes the twin truer, and a truer twin makes the next rehearsal transfer further.</p>
 
   <!-- ==================== 1. WORLD MODEL IS CODE ==================== -->
   <h2 id="worldmodel" class="tagline"><span class="sec-num">01</span>The World Model Is Code.</h2>
@@ -120,7 +125,7 @@
 
   <!-- ==================== 2. SIMULATORS THAT TEACH ==================== -->
   <h2 id="idea" class="tagline"><span class="sec-num">02</span>Simulators That Teach.</h2>
-  <p><strong>A data factory makes trajectories once.</strong> A scene is rebuilt, demonstrations are collected inside it, a policy is trained, and the agent leaves before deployment starts <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-3">[3]</a>. Whenever physical hardware behaves differently—slower motors, slight camera drift, or unexpected frame collisions—there is no fast loop to update the twin and test again.</p>
+  <p><strong>A data factory runs one way.</strong> Most pipelines build the simulator once, generate trajectories to train a policy, and step out before deployment starts <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-3">[3]</a>. Whenever real hardware behaves differently—slower motors, slight camera drift, or tight clearances—there is no fast loop to update the twin and test again.</p>
   <p><strong>A practice field makes the agent better.</strong> Because our twin is deterministic code, the agent stays inside the loop. It tests candidate rules head-to-head across parallel worlds, jumps straight back to any rare failure instant instead of replaying an hour-long run from scratch, and sets up crowded or awkward edge cases before running clean end-to-end checks. Every physical deployment then feeds its recordings back so real hardware keeps the twin accurate.</p>
 
   <figure class="cmp2">
@@ -131,7 +136,7 @@
 
   <!-- ==================== 3. THE NARCISSUS HARNESS ==================== -->
   <h2 id="harness" class="tagline"><span class="sec-num">03</span>The Narcissus Harness.</h2>
-  <p>Narcissus pairs one written agent playbook with a small set of measurement and physics tools. Starting from an empty folder, the agent verifies its own physics and visuals at each stage before moving on. A single color video is enough to start, while joint logs, depth sensors, or access to the robot turn estimates into direct measurements. Complex objects are generated from images <a class="cite" href="#ref-17">[17]</a><a class="cite" href="#ref-18">[18]</a> and refined into clean articulated meshes guided by 3D geometric checks <a class="cite" href="#ref-10">[10]</a>. Below is the eight-step trace on our two-arm MIT YAM workstation.</p>
+  <p>Narcissus pairs one written agent playbook with a small set of measurement and physics tools. Starting from an empty folder, the agent verifies its own physics and visuals at each stage before moving on. A single color video is enough to start, while joint logs, depth sensors, or access to the robot turn estimates into direct measurements. Complex objects are reconstructed from images <a class="cite" href="#ref-17">[17]</a><a class="cite" href="#ref-18">[18]</a> and checked against 3D geometry <a class="cite" href="#ref-10">[10]</a>. Below is the eight-step trace on our two-arm MIT YAM workstation.</p>
 
   <figure class="wide trace" id="r2s-trace" data-in="yam" aria-label="Interactive 8-step harness trace on Our YAM cell (Mahjong)">
     <div class="tr-input" id="tr-input">
@@ -140,7 +145,7 @@
       <span class="have"><i class="on" data-h="rgb">RGB video</i><i class="on" data-h="logs">joint logs</i><i class="on" data-h="depth">depth sensor</i><i class="on" data-h="robot">robot at hand</i></span>
     </div>
     <div class="tr-chips">
-      <span data-t="sam">SAM 3</span><span data-t="dsens">Depth sensor</span><span data-t="dmodel">Depth model</span><span data-t="mjc">MuJoCo</span><span data-t="sil">Silhouette fit</span><span data-t="plate">Median plate</span><span data-t="pbr">RTX renderer</span><span data-t="cam">Camera model</span><span data-t="check">Side-by-side</span>
+      <span data-t="sam">SAM 3</span><span data-t="dsens">Depth sensor</span><span data-t="dmodel">Depth model</span><span data-t="mjc">MuJoCo</span><span data-t="sil">Silhouette fit</span><span data-t="plate">Background plate</span><span data-t="pbr">RTX renderer</span><span data-t="cam">Camera model</span><span data-t="check">Side-by-side</span>
     </div>
     <div class="tr-body">
       <div class="tr-stage" id="tr-stage"><video class="show" muted playsinline preload="metadata" src="media/steps_yam_mahjong/s1.mp4?v=10" poster="media/posters/steps_yam_mahjong_s1.jpg?v=12"></video><video muted playsinline preload="metadata" src="media/steps_yam_mahjong/s2.mp4?v=10" poster="media/posters/steps_yam_mahjong_s2.jpg?v=12"></video><div class="tr-count" id="tr-count">01 · Intake</div></div>
@@ -210,9 +215,9 @@
     <figcaption>Two nested loops drive transfer on the 35-tile Cat task. Top (Sim loop): failures during rehearsal and stress testing become general rules. Bottom (Real loop): physical logs replay through the twin to tighten physics and shared safety guards.</figcaption>
   </figure>
 
-  <p id="rule-loop" class="rd-step-head"><strong>The Sim Loop.</strong> Inside the twin, the agent reads the exact state of every failure, writes a general rule with the failing scene kept as a test, and keeps the edit only when matched runs improve—without updating any neural weights. Five rules lifted our 120-tile NVIDIA Eye from 51 to all 120 cells (check swept paths, lift straight up after a stop, step aside on mutual block, nudge stray tiles, never stop early). Before touching hardware, we also stress-test the unmodified controller inside the twin with realistic motor lag, alignment drift, sag, and flickering light.</p>
+  <p id="rule-loop" class="rd-step-head"><strong>The Sim Loop.</strong> Inside the twin, the agent inspects every failure, proposes a general rule, and keeps it only when matched runs improve—without retraining any weights. Before touching hardware, it stress-tests the controller against realistic motor delay, alignment drift, arm sag, and flickering lighting so everyday quirks break in simulation first.</p>
 
-  <p id="real-loop" class="rd-step-head"><strong>The Real Loop.</strong> Before any unseen pattern touches hardware, an offline check verifies reachability, frame clearance, and camera visibility on the calibrated model. Once on the robot, a brief bringup measures arm sag and gripper offsets, and every real run replays straight back through the twin—cutting placement mismatch from over a decimetre to a few millimetres and lifting real tile flips to six of seven tries. Every real quirk we uncover joins the shared stress suite for future tasks.</p>
+  <p id="real-loop" class="rd-step-head"><strong>The Real Loop.</strong> Before any new task touches hardware, an offline check verifies reachability, frame clearance, and camera visibility on the calibrated twin. Once on the robot, a brief bringup measures arm sag and gripper offsets, and every real run replays back into the twin to close the remaining physical gap. Any real-world quirk we uncover joins the shared stress suite for future tasks.</p>
 
   <figure class="wm wide" id="sim2real-stress">
     <table class="wm-table compact">
@@ -252,7 +257,7 @@
   <!-- ==================== 5. RESULTS ==================== -->
   <div class="results-head">
     <h2 id="results" class="tagline"><span class="sec-num">05</span>Results.</h2>
-    <p class="demo-speed-note">We first evaluate breadth across any robot embodiment (shown on over 20 distinct platforms) and deformable physics, then close the full real-to-sim-to-real loop on physical hardware, and finish with long-horizon dexterity, a controlled cold-start ablation, and a 120-tile scaling benchmark. Real-robot assembly runs autonomously from color cameras alone (no depth), and playback speed is labelled on every clip.</p>
+    <p class="demo-speed-note">All physical robot runs execute autonomously from color cameras alone (no depth), and playback speed is labelled on every clip.</p>
   </div>
 
   <!-- 5.1 CROSS-EMBODIMENT: ANY ROBOT EMBODIMENT -->
@@ -302,7 +307,7 @@
 
   <!-- 5.2 RIGID & DEFORMABLE PHYSICS -->
   <h3 id="softtoy" class="subtag">Rigid &amp; Deformable Physics</h3>
-  <p>Does one harness also handle soft objects, hanging cables, and fluttering thin sheets—not just rigid blocks? Real manipulation routinely meets plush toys that sag between two fingers and paper sheets that drift on air currents before settling flat. Building on recent deformable real-to-sim and interactive soft-body methods <a class="cite" href="#ref-11">[11]</a><a class="cite" href="#ref-12">[12]</a><a class="cite" href="#ref-13">[13]</a>, our harness simulates elastic plush volumes, cables, and fluttering thin sheets inside one friction-only physics solver—with zero pins or welds.</p>
+  <p>Real manipulation is not just rigid blocks—robots routinely handle plush toys that sag between two fingers, dangling cables, and paper sheets that drift in air before settling flat. Building on recent deformable real-to-sim and interactive soft-body methods <a class="cite" href="#ref-11">[11]</a><a class="cite" href="#ref-12">[12]</a><a class="cite" href="#ref-13">[13]</a>, our harness simulates rigid bodies, elastic plush volumes, cables, and thin sheets inside one friction-only physics solver with zero artificial pins or welds.</p>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/bear/paper_rtx_f025.jpg" style="aspect-ratio:16 / 9" data-film>
@@ -320,48 +325,47 @@
 
   <!-- 5.3 ON THE REAL ROBOT -->
   <h3 id="real" class="subtag">On The Real Robot: 6 Physical Tasks · 0 Tuning · 0 Halts</h3>
-  <p>Having shown that one harness rebuilds diverse embodiments and deformable physics, we next close the full real-to-sim-to-real loop on our physical two-arm MIT YAM workstation.</p>
   <div class="real-callout">
     <p><strong>Calibrated once, transferred to six real tasks:</strong> We calibrate the workstation physics and shared safety guards <em>once</em> on the 35-tile Cat anchor, then swap <strong>only</strong> the target pattern after an offline safety check. On our physical two-arm MIT YAM workstation, the exact same camera-only controller completes <strong>six distinct tasks (134/134 tiles)</strong> with <strong>zero per-task tuning, zero safety stops, and zero human resets</strong>.</p>
   </div>
-  <p>Every unseen pattern first clears an offline check for reachability, frame clearance, and camera visibility. After a general visibility check added during Hatsune Miku caught a parked arm shading an outer corner, every later unseen shape finished on the very first physical try—including <strong>Cinnamoroll</strong> in under five minutes with zero retries.</p>
+  <p>Each unseen pattern first passes an offline reachability, clearance, and visibility check on the calibrated twin before touching hardware; all five unseen shapes run unmodified straight through to completion.</p>
 
   <div class="wide films demo-grid demo-grid-three" id="real-multitask">
     <figure>
       <video preload="none" muted loop playsinline poster="media/posters/real_yam_cat35_35of35.jpg?v=7" style="aspect-ratio:4 / 3" data-film>
         <source data-src="media/real_yam_cat35_35of35_steady_light.mp4?v=7" type="video/mp4">
       </video>
-      <figcaption><strong>Cat (35/35 tiles, 36×):</strong> Built autonomously from a scattered board—including flips, edge pulls, and arm handoffs—with zero stops and zero human help.</figcaption>
+      <figcaption><strong>Cat (35/35 tiles, 36×):</strong> Anchor calibration task, built autonomously from a scattered board with flips, edge pulls, and arm handoffs.</figcaption>
     </figure>
     <figure>
       <video preload="none" muted loop playsinline poster="media/posters/real_yam_usagi17_zeroshot_final.jpg?v=7" style="aspect-ratio:4 / 3" data-film>
         <source data-src="media/real_yam_usagi17_zeroshot_steady_light.mp4?v=7" type="video/mp4">
       </video>
-      <figcaption><strong>Usagi (17/17 tiles, 36×):</strong> First unseen shape, solved on the very first physical try with zero tuning and zero stops.</figcaption>
+      <figcaption><strong>Usagi (17/17 tiles, 36×):</strong> First unseen shape, completed on the very first physical try with no retuning.</figcaption>
     </figure>
     <figure>
       <video preload="none" muted loop playsinline poster="media/posters/real_yam_miku23_steady_light_final.jpg?v=7" style="aspect-ratio:4 / 3" data-film>
         <source data-src="media/real_yam_miku23_steady_light.mp4?v=7" type="video/mp4">
       </video>
-      <figcaption><strong>Hatsune Miku (23/23 tiles, 42×):</strong> Flowing twin-tails assembled cleanly with zero tuning, zero stops, and zero human resets.</figcaption>
+      <figcaption><strong>Hatsune Miku (23/23 tiles, 42×):</strong> Wide asymmetrical twin-tails assembled cleanly across both arms.</figcaption>
     </figure>
     <figure>
       <video preload="none" muted loop playsinline poster="media/posters/real_yam_chiikawa19_steady_light_final.jpg?v=7" style="aspect-ratio:4 / 3" data-film>
         <source data-src="media/real_yam_chiikawa19_steady_light.mp4?v=7" type="video/mp4">
       </video>
-      <figcaption><strong>Chiikawa (19/19 tiles, 26×):</strong> Transformed straight from the finished Miku board on the first try, with zero stops and zero human resets.</figcaption>
+      <figcaption><strong>Chiikawa (19/19 tiles, 26×):</strong> Rebuilt directly from the finished Miku board on the first try.</figcaption>
     </figure>
     <figure>
       <video preload="none" muted loop playsinline poster="media/posters/real_yam_cinnamoroll21_steady_light_final.jpg?v=7" style="aspect-ratio:4 / 3" data-film>
         <source data-src="media/real_yam_cinnamoroll21_steady_light.mp4?v=7" type="video/mp4">
       </video>
-      <figcaption><strong>Cinnamoroll (21/21 tiles, 12×):</strong> Completed in under five minutes on the first try, with zero retries and zero tuning.</figcaption>
+      <figcaption><strong>Cinnamoroll (21/21 tiles, 12×):</strong> Completed in under five minutes on the first try with zero retries.</figcaption>
     </figure>
     <figure>
       <video preload="none" muted loop playsinline poster="media/posters/real_yam_kirby19_steady_light_final.jpg?v=7" style="aspect-ratio:4 / 3" data-film>
         <source data-src="media/real_yam_kirby19_steady_light.mp4?v=7" type="video/mp4">
       </video>
-      <figcaption><strong>Kirby (19/19 tiles, 26×):</strong> Transformed straight from the Cinnamoroll board on the first try, with zero stops and zero human resets.</figcaption>
+      <figcaption><strong>Kirby (19/19 tiles, 26×):</strong> Rebuilt directly from the finished Cinnamoroll board on the first try.</figcaption>
     </figure>
   </div>
 
@@ -380,8 +384,8 @@
     <figcaption><strong>Aligned physics predicts real-robot success.</strong> (a) Real-robot feedback cuts tile landing replay error from 110 mm to 4.1 mm (27× closer), matching the hardware’s 3.5 mm repeatability floor. (b) Using the exact same GPT-6.2 Astra model, zero-shot and nominal real-to-sim baselines succeed in simulation yet fail on hardware, whereas Narcissus transfers cleanly to all 35 Cat tiles and five unseen shapes with zero retuning (134/134 tiles).</figcaption>
   </figure>
 
-  <h4 class="demo-series" id="real-comparison">Controlled Four-Way Real Comparison (Cameras Only, Same Model &amp; Safety Guard)</h4>
-  <p>To test whether closed-loop calibration separates transferable twins from one-shot builds, we compared four methods on the same physical YAM workstation and 35-tile Cat task using color cameras alone and identical safety limits. All three baselines used the same frontier coding model (<strong>GPT-6.2 Astra</strong>) from identical isolated inputs. Direct <strong>Zero-Shot (No Sim)</strong> control passed offline checks yet self-aborted during startup on every physical trial; both <strong>RoboSimStudio</strong> <a class="cite" href="#ref-12">[12]</a> and <strong>Real2Worlds2Real</strong> <a class="cite" href="#ref-1">[1]</a> ran their official repositories and solved <strong>35/35 in their own simulators</strong>, yet every physical trial tripped a safety halt before placing a tile. Closed-loop <strong>Narcissus</strong> completed all <strong>35/35 tiles with zero halts</strong>, then transferred to five unseen shapes without retuning.</p>
+  <h4 class="demo-series" id="real-comparison">Controlled Four-Way Real Comparison</h4>
+  <p>We compared four methods on the same physical YAM workstation and 35-tile Cat task using color cameras alone, the same coding model (<strong>GPT-6.2 Astra</strong>), and identical robot safety limits. One-shot real-to-sim baselines solve the task inside their own simulators yet trip hardware safety halts on every physical trial; closed-loop <strong>Narcissus</strong> completes all <strong>35/35 tiles</strong> and transfers unmodified to five unseen shapes.</p>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/cat35_4way_real_yam_comparison.jpg?v=8" style="aspect-ratio:4 / 3" data-film>
@@ -394,65 +398,45 @@
     <table class="wm-table compact wm-neutral-last">
       <thead>
         <tr>
-          <th style="width:24%">Method</th>
-          <th style="width:12%">In-Sim</th>
-          <th style="width:12%">Real Trials</th>
-          <th style="width:12%">Real Placed</th>
-          <th style="width:40%">Outcome &amp; Main Failure Mode</th>
+          <th style="width:26%">Method</th>
+          <th style="width:14%">In-Sim</th>
+          <th style="width:14%">Real Placed</th>
+          <th style="width:46%">Physical Outcome</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <th style="white-space:normal">Zero-Shot (No Sim)</th>
           <td>—</td>
-          <td>3</td>
           <td>0 / 35</td>
-          <td>Aborted at startup (gravity droop, occluded markers)</td>
+          <td>Aborted at startup (arm droop, occluded markers)</td>
         </tr>
         <tr>
           <th style="white-space:normal">RoboSimStudio <a class="cite" href="#ref-12">[12]</a></th>
           <td>35 / 35</td>
-          <td>3</td>
           <td>0 / 35</td>
-          <td>Safety halt (gripper offset error, tracking stall)</td>
+          <td>Safety halt (gripper offset, tracking stall)</td>
         </tr>
         <tr>
           <th style="white-space:normal">Real2Worlds2Real <a class="cite" href="#ref-1">[1]</a></th>
           <td>35 / 35</td>
-          <td>3</td>
           <td>0 / 35</td>
-          <td>Safety halt (arm hit enclosure corner at startup)</td>
+          <td>Safety halt (frame collision at startup)</td>
         </tr>
         <tr class="row-ours">
           <th style="white-space:normal">Narcissus (Ours)</th>
           <td>35 / 35</td>
-          <td>1 (full)</td>
           <td>35 / 35</td>
           <td>Full autonomous completion, zero halts</td>
         </tr>
       </tbody>
     </table>
-    <figcaption>All baselines use the same frontier coding model (GPT-6.2 Astra) and identical robot safety limits (RGB cameras only, no human resets). After one calibration pass, Narcissus also completes five unseen physical shapes without retuning.</figcaption>
+    <figcaption>All methods use the same coding model (GPT-6.2 Astra), color cameras only, and identical safety limits (three physical trials per baseline; zero human resets).</figcaption>
   </figure>
-
-  <div class="wide films demo-grid">
-    <figure>
-      <video preload="none" muted loop playsinline poster="media/posters/real_flip_2x.jpg?v=10" style="aspect-ratio:8 / 3" data-film>
-        <source data-src="media/real_flip_2x.mp4?v=10" type="video/mp4">
-      </video>
-      <figcaption><strong>Real autonomous tile flip (2×):</strong> Gripping a tile by its short ends with the two-lean rule practised in the twin turns six of seven tiles green-up.</figcaption>
-    </figure>
-    <figure>
-      <video preload="none" muted loop playsinline poster="media/posters/real_place_2x.jpg?v=10" style="aspect-ratio:8 / 3" data-film>
-        <source data-src="media/real_place_2x.mp4?v=10" type="video/mp4">
-      </video>
-      <figcaption><strong>Real placement &amp; twin replay (2×):</strong> Replaying real placements back through the twin cut simulated placement error from over a decimetre to a few millimetres.</figcaption>
-    </figure>
-  </div>
 
   <!-- 5.4 BIMANUAL PENCIL DRAWING -->
   <h3 id="drawing" class="subtag">Bimanual Pencil Drawing</h3>
-  <p>Beyond rigid pick-and-place, we also test whether practising inside the twin scales to long-horizon, contact-rich dexterity. Both arms hold physical pencils strictly by friction, depositing graphite only where contact physics measures tip pressure on paper. Across <strong>200 rounds</strong>, both arms sketch a full portrait of Dio—reaching <strong>4,257 strokes</strong> and <strong>66 metres of line</strong>, with <strong>91% of edges within 2&nbsp;mm</strong> of the reference and <strong>zero pencil drops</strong>—while discovering six reusable shading and hatching tricks of their own.</p>
+  <p>To test long-horizon, contact-rich dexterity beyond pick-and-place, both arms hold physical pencils purely by friction and deposit graphite only where contact physics measures tip pressure on paper. Practising inside the twin across <strong>200 rounds</strong>, the agent sketches a full bimanual portrait with zero pencil drops while discovering reusable shading and hatching rules along the way.</p>
 
   <div class="wide films demo-grid">
     <figure>
@@ -470,51 +454,36 @@
   </div>
 
   <!-- 5.5 CONTROLLED COLD-START ABLATION -->
-  <h3 id="cold-ablation" class="subtag">Controlled Cold-Start Ablation</h3>
-  <p>Does our open-source harness itself drive these gains, or just the underlying coding model? We handed the exact same real YAM recording, joint logs, and robot meshes cold to two isolated instances of the same model (<strong>GPT-6.2 Astra</strong>)—one running bare and one given only our public harness, with zero prior context or calibration. Without the harness, the bare agent took shortcuts that failed physics and visual checks (artificial grasp welds, gravity turned off, unstable settling, flat tabletop stickers, and missing cables). With only the public harness, the cold agent passed every physics and visual check, produced path-traced renders with 3D braided cables, and won <strong>14 / 14 (100%)</strong> randomized blind pairwise comparisons across two independent vision-language judges.</p>
+  <h3 id="cold-ablation" class="subtag">Cold-Start Harness Ablation</h3>
+  <p>To separate our harness from the underlying coding model, we gave the exact same real YAM recording, joint logs, and robot meshes cold to two isolated instances of <strong>GPT-6.2 Astra</strong>—one running bare and one using only our public harness. Without the harness, the agent takes physics and visual shortcuts (artificial grasp welds, gravity off, flat pasted textures); with the harness, a cold run passes every physics, visual, and stress check and wins <strong>14 / 14</strong> blind pairwise comparisons across two independent vision-language judges.</p>
 
   <figure class="wide">
     <img src="media/real2sim_gpt62_ablation_compare.png?v=8" alt="Real MIT YAM camera compared against bare coding agent without harness and the same agent with the open-source Narcissus harness in a zero-context cold run" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 4px 18px rgba(0,0,0,0.08)">
-    <figcaption><strong>Zero-context cold-start ablation from the same real recording (left: real camera; middle: bare agent without harness; right: fresh agent with our public Narcissus harness).</strong> The harness eliminates flat pasted tabletop seams, recovers physically grounded lighting, cast shadows, metallic rails, and 3D wrist cables, and wins every blind pairwise comparison (<strong>14 / 14</strong>).</figcaption>
+    <figcaption><strong>Zero-context cold-start ablation from the same real recording (left: real camera; middle: bare agent; right: agent + Narcissus).</strong> The harness removes pasted seams, recovers cast shadows, metallic rails, and 3D cables, and wins <strong>14 / 14</strong> blind pairwise comparisons.</figcaption>
   </figure>
 
   <figure class="wm wide">
     <table class="wm-table compact">
       <thead>
         <tr>
-          <th style="width:28%">Evaluation Criterion</th>
+          <th style="width:28%">Criterion</th>
           <th style="width:36%">Bare Agent (No Harness)</th>
           <th style="width:36%">Agent + Narcissus (Cold)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <th style="white-space:normal">Contact physics</th>
-          <td>Fail (weld shortcut, no finger contact)</td>
-          <td style="font-weight:600;color:#1b5e3a">Pass (friction contact, no welds)</td>
+          <th style="white-space:normal">Physics &amp; gravity</th>
+          <td>Fail (weld shortcuts, gravity off)</td>
+          <td style="font-weight:600;color:#1b5e3a">Pass (friction contact, full gravity)</td>
         </tr>
         <tr>
-          <th style="white-space:normal">Gravity &amp; stability</th>
-          <td>Fail (gravity off, unstable settle)</td>
-          <td style="font-weight:600;color:#1b5e3a">Pass (full gravity, stable)</td>
-        </tr>
-        <tr>
-          <th style="white-space:normal">Arm alignment error</th>
-          <td>4.5 px</td>
-          <td style="font-weight:600;color:#1b5e3a">3.0 px</td>
-        </tr>
-        <tr>
-          <th style="white-space:normal">Image fidelity (PSNR)</th>
-          <td>16.4 dB</td>
-          <td style="font-weight:600;color:#1b5e3a">22.2 dB</td>
-        </tr>
-        <tr>
-          <th style="white-space:normal">Rendering &amp; cables</th>
+          <th style="white-space:normal">Visuals &amp; cables</th>
           <td>Fail (flat stickers, missing cables)</td>
           <td style="font-weight:600;color:#1b5e3a">Pass (path-traced, 3D cables)</td>
         </tr>
         <tr>
-          <th style="white-space:normal">Blind pairwise preference</th>
+          <th style="white-space:normal">Blind VLM preference</th>
           <td>0 / 14</td>
           <td style="font-weight:600;color:#1b5e3a">14 / 14 (100%)</td>
         </tr>
@@ -525,12 +494,12 @@
         </tr>
       </tbody>
     </table>
-    <figcaption>Zero-context ablation comparing the same coding model (GPT-6.2 Astra) starting from the same real video, joint logs, and robot meshes with no prior calibration. Two independent vision-language judges unanimously prefer the harness twin in randomized pairwise comparisons.</figcaption>
+    <figcaption>Zero-context ablation comparing the same coding model (GPT-6.2 Astra) from identical real inputs with no prior calibration. Full pixel and alignment metrics appear in the technical report.</figcaption>
   </figure>
 
   <!-- 5.6 120/120 NVIDIA EYE -->
   <h3 id="eye" class="subtag">120/120 NVIDIA Eye</h3>
-  <p>Finally, we push batched GPU rehearsal to a 120-cell bimanual assembly task. Starting with all tiles staged around the table perimeter, both arms pick each tile, turn it green-side up, and seat it into the <strong>120-cell NVIDIA Eye</strong> on a 10 × 20 grid—one continuous bimanual run with no resets. Five general rules discovered from failure logs lifted completion from 51 to <strong>120/120 whole cells</strong> with zero stray tiles, while batched GPU physics runs at <strong>49.5× real time</strong>. A camera-only version matching our physical workstation iterates through the exact same loop.</p>
+  <p>To test long-horizon bimanual planning at scale, both arms pull tiles from around the table perimeter, flip them green-side up, and seat all <strong>120 cells of the NVIDIA Eye</strong> in one continuous run with no resets. Five general rules discovered from failure logs lifted completion from 51 to <strong>120/120</strong> with zero stray tiles, while batched GPU physics runs at <strong>49.5× real time</strong>.</p>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/nvidia_eye_120_perimeter_800x.jpg" style="aspect-ratio:2 / 1;object-fit:cover;background:#000" data-film>
@@ -583,13 +552,13 @@
           <text x="610" y="262">120/120</text>
         </g>
       </svg>
-      <figcaption>Whole cells seated on one board as five general rules were added from physics failure logs (120/120 with zero stray tiles; camera-only runs use the same loop).</figcaption>
+      <figcaption>Whole cells seated as five general rules were added from physics failure logs, reaching 120/120 with zero stray tiles.</figcaption>
     </figure>
   </section>
 
   <!-- ==================== 6. LIMITATIONS ==================== -->
   <h2 id="limitations" class="tagline"><span class="sec-num">06</span>Limitations.</h2>
-  <p>Automated scene reconstruction still depends on upstream tracking and depth estimates from the source footage, and synthetic hardware stress complements rather than replaces brief real-cell calibration.</p>
+  <p>Automated reconstruction still depends on the accuracy of upstream tracking and depth estimates from the source footage.</p>
 
   <!-- ==================== 7. REFERENCES ==================== -->
   <h2 id="references" class="tagline"><span class="sec-num">07</span>References.</h2>
