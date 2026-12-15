@@ -45,7 +45,7 @@
       <ul class="task-links">
         <li class="sub"><a href="#twins">Any Robot &amp; Policy Transfer</a></li>
         <li class="sub"><a href="#softtoy">Rigid &amp; Deformable Physics</a></li>
-        <li class="sub"><a href="#real">On The Real Robot (6 Tasks)</a></li>
+        <li class="sub"><a href="#real">On The Real Robot (6 Layouts)</a></li>
         <li class="sub"><a href="#sim2real-alignment">Closing The Physical Gap</a></li>
         <li class="sub"><a href="#drawing">Bimanual Pencil Drawing</a></li>
         <li class="sub"><a href="#cold-ablation">Cold-Start Harness Ablation</a></li>
@@ -91,7 +91,7 @@
     <div><strong>Contents</strong> · <a href="#worldmodel">The World Model Is Code</a> · <a href="#idea">Simulators That Teach</a> · <a href="#harness">The Narcissus Harness</a> · <a href="#loop">Evolve In The Twin</a> · <a href="#results">Results</a> · <a href="#limitations">Limitations</a> · <a href="#references">References</a> · <a href="#bibtex">BibTeX</a></div>
   </nav>
 
-  <p><strong>TL;DR:</strong> Most real-to-sim pipelines stop at making a pretty replay. Narcissus turns ordinary video from any robot into a calibrated, executable physical twin built for <strong>sim-to-real agent evolution</strong>: agents evolve skills at high speed under real hardware quirks, deploy straight onto the real robot, and feed physical runs back to continually improve the twin. Calibrated once on one task, the same camera-only controller completes <strong>six physical tasks</strong>—including five unseen shapes—with zero extra tuning and zero safety stops.</p>
+  <p><strong>TL;DR:</strong> Most real-to-sim pipelines stop at making a pretty replay. Narcissus turns ordinary video from any robot into a calibrated, executable physical twin built for <strong>sim-to-real agent evolution</strong>: agents evolve skills at high speed under real hardware quirks, deploy straight onto the real robot, and feed physical runs back to continually improve the twin. Calibrated once on one anchor layout, the same camera-only controller completes <strong>six physical layouts</strong>—including five unseen shapes—with zero extra tuning and zero safety stops.</p>
 
   <figure class="wide hero-single">
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/bear/narcissus_v73_hero_poster.jpg" style="aspect-ratio:16 / 9;object-fit:contain;background:#000" data-film>
@@ -125,7 +125,7 @@
 
   <!-- ==================== 2. SIMULATORS THAT TEACH ==================== -->
   <h2 id="idea" class="tagline"><span class="sec-num">02</span>Simulators That Teach.</h2>
-  <p><strong>A data factory runs one way.</strong> Most pipelines build the simulator once, generate trajectories to train a policy, and step out before deployment starts <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-3">[3]</a>. Whenever real hardware behaves differently—slower motors, slight camera drift, or tight clearances—there is no fast loop to update the twin and test again.</p>
+  <p><strong>A data factory runs one way.</strong> Most pipelines build the simulator once, generate trajectories to train a policy, and step out before deployment starts <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a>. Whenever real hardware behaves differently—slower motors, slight camera drift, or tight clearances—there is no fast loop to update the twin and test again.</p>
   <p><strong>A practice field makes the agent better.</strong> Because our twin is deterministic code, the agent stays inside the loop. It tests candidate rules head-to-head across parallel worlds, jumps straight back to any rare failure instant instead of replaying an hour-long run from scratch, and sets up crowded or awkward edge cases before running clean end-to-end checks. Every physical deployment then feeds its recordings back so real hardware keeps the twin accurate.</p>
 
   <figure class="cmp2">
@@ -145,7 +145,7 @@
       <span class="have"><i class="on" data-h="rgb">RGB video</i><i class="on" data-h="logs">joint logs</i><i class="on" data-h="depth">depth sensor</i><i class="on" data-h="robot">robot at hand</i></span>
     </div>
     <div class="tr-chips">
-      <span data-t="sam">SAM 3</span><span data-t="dsens">Depth sensor</span><span data-t="dmodel">Depth model</span><span data-t="mjc">MuJoCo</span><span data-t="sil">Silhouette fit</span><span data-t="plate">Background plate</span><span data-t="pbr">RTX renderer</span><span data-t="cam">Camera model</span><span data-t="check">Side-by-side</span>
+      <span data-t="sam">SAM 2</span><span data-t="dsens">Depth sensor</span><span data-t="dmodel">Depth model</span><span data-t="mjc">MuJoCo</span><span data-t="sil">Silhouette fit</span><span data-t="plate">Background plate</span><span data-t="pbr">Path tracer</span><span data-t="cam">Camera model</span><span data-t="check">Side-by-side</span>
     </div>
     <div class="tr-body">
       <div class="tr-stage" id="tr-stage"><video class="show" muted playsinline preload="metadata" src="media/steps_yam_mahjong/s1.mp4?v=10" poster="media/posters/steps_yam_mahjong_s1.jpg?v=12"></video><video muted playsinline preload="metadata" src="media/steps_yam_mahjong/s2.mp4?v=10" poster="media/posters/steps_yam_mahjong_s2.jpg?v=12"></video><div class="tr-count" id="tr-count">01 · Intake</div></div>
@@ -251,7 +251,7 @@
         </tr>
       </tbody>
     </table>
-    <figcaption>Four everyday hardware quirks we simulate inside the twin so controllers survive their first real run.</figcaption>
+    <figcaption>Four core examples from our nine-gap hardware stress suite simulated inside the twin so controllers survive their first real run.</figcaption>
   </figure>
 
   <!-- ==================== 5. RESULTS ==================== -->
@@ -324,9 +324,9 @@
   </figure>
 
   <!-- 5.3 ON THE REAL ROBOT -->
-  <h3 id="real" class="subtag">On The Real Robot: 6 Physical Tasks · 0 Tuning · 0 Halts</h3>
+  <h3 id="real" class="subtag">On The Real Robot: 6 Physical Layouts · 0 Tuning · 0 Halts</h3>
   <div class="real-callout">
-    <p><strong>Calibrated once, transferred to six real tasks:</strong> We calibrate the workstation physics and shared safety guards <em>once</em> on the 35-tile Cat anchor, then swap <strong>only</strong> the target pattern after an offline safety check. On our physical two-arm MIT YAM workstation, the exact same camera-only controller completes <strong>six distinct tasks (134/134 tiles)</strong> with <strong>zero per-task tuning, zero safety stops, and zero human resets</strong>.</p>
+    <p><strong>Calibrated once, transferred to six real layouts:</strong> We calibrate the workstation physics and shared safety guards <em>once</em> on the 35-tile Cat anchor, then swap <strong>only</strong> the target pattern after an offline safety check. On our physical two-arm MIT YAM workstation, the exact same camera-only controller completes <strong>six physical layouts (134/134 tiles)</strong> with <strong>zero per-layout tuning, zero safety stops, and zero human resets</strong>.</p>
   </div>
   <p>Each unseen pattern first passes an offline reachability, clearance, and visibility check on the calibrated twin before touching hardware; all five unseen shapes run unmodified straight through to completion.</p>
 
@@ -381,7 +381,7 @@
 
   <figure class="wide">
     <img src="media/r2s_sim2real_gap_closed.png?v=9" alt="Two-panel physical alignment summary showing real feedback cutting tile landing replay error 27x from 110 mm to 4.1 mm and predicting 100% real-robot completion versus 0% for zero-shot and nominal baselines" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 4px 18px rgba(0,0,0,0.08)">
-    <figcaption><strong>Aligned physics predicts real-robot success.</strong> (a) Real-robot feedback cuts tile landing replay error from 110 mm to 4.1 mm (27× closer), matching the hardware’s 3.5 mm repeatability floor. (b) Using the exact same GPT-6.2 Astra model, zero-shot and nominal real-to-sim baselines succeed in simulation yet fail on hardware, whereas Narcissus transfers cleanly to all 35 Cat tiles and five unseen shapes with zero retuning (134/134 tiles).</figcaption>
+    <figcaption><strong>Aligned physics predicts real-robot success.</strong> (a) Real-robot feedback cuts tile landing replay error from 110 mm to 4.1 mm (27× closer), approaching the hardware’s 3.5 mm repeatability floor. (b) Using the exact same GPT-6.2 Astra model, zero-shot and one-shot real-to-sim baselines halt or abort on hardware (0/9 trials), whereas Narcissus completes all six layouts (Cat + five unseen shapes, 134/134 tiles) with zero retuning.</figcaption>
   </figure>
 
   <h4 class="demo-series" id="real-comparison">Controlled Four-Way Real Comparison</h4>
@@ -443,13 +443,13 @@
       <video preload="none" muted loop playsinline poster="media/posters/dio_pencil_station_48x.jpg?v=11" style="aspect-ratio:16 / 9" data-film>
         <source data-src="media/dio_pencil_station_48x.mp4?v=11" type="video/mp4">
       </video>
-      <figcaption><strong>Dio bimanual station view (48×, twin):</strong> Live A3 sheet, overhead, and dual wrist cameras as both arms hold and guide pencils purely by friction.</figcaption>
+      <figcaption><strong>Bimanual portrait station view (48×, twin):</strong> Live A3 sheet, overhead, and dual wrist cameras as both arms hold and guide pencils purely by friction.</figcaption>
     </figure>
     <figure>
       <video preload="none" muted loop playsinline poster="media/posters/dio_timelapse_200r.jpg?v=11" style="aspect-ratio:16 / 9" data-film>
         <source data-src="media/dio_timelapse_200r.mp4?v=11" type="video/mp4">
       </video>
-      <figcaption><strong>200-round Dio timelapse (reference | twin):</strong> 4,257 strokes and 66&nbsp;m of line computed directly from tip contact, hitting 91% of edges within 2&nbsp;mm with zero drops.</figcaption>
+      <figcaption><strong>200-round portrait timelapse (reference | twin):</strong> 4,257 strokes and 66&nbsp;m of line computed directly from tip contact, hitting 91% of edges within 2&nbsp;mm with zero drops.</figcaption>
     </figure>
   </div>
 
@@ -499,7 +499,7 @@
 
   <!-- 5.6 120/120 NVIDIA EYE -->
   <h3 id="eye" class="subtag">120/120 NVIDIA Eye</h3>
-  <p>To test long-horizon bimanual planning at scale, both arms pull tiles from around the table perimeter, flip them green-side up, and seat all <strong>120 cells of the NVIDIA Eye</strong> in one continuous run with no resets. Five general rules discovered from failure logs lifted completion from 51 to <strong>120/120</strong> with zero stray tiles, while batched GPU physics runs at <strong>49.5× real time</strong>.</p>
+  <p>To test long-horizon bimanual planning at scale in simulation, both arms pull tiles from around the table perimeter inside an RGB-D twin, flip them green-side up, and seat all <strong>120 cells of the NVIDIA Eye</strong> in one continuous run with no resets (whereas all physical robot deployments above use color cameras alone). Five general rules discovered from failure logs lifted completion from 51 to <strong>120/120</strong> with zero stray tiles, while batched GPU physics runs at <strong>49.5× real time</strong>.</p>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/nvidia_eye_120_perimeter_800x.jpg" style="aspect-ratio:2 / 1;object-fit:cover;background:#000" data-film>
@@ -563,8 +563,8 @@
   <!-- ==================== 7. REFERENCES ==================== -->
   <h2 id="references" class="tagline"><span class="sec-num">07</span>References.</h2>
   <ol class="refs">
-    <li id="ref-1">Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation. arXiv:2611.31098, 2026.</li>
-    <li id="ref-2">RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments. arXiv:2611.31002, 2026.</li>
+    <li id="ref-1">Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation. Jinzhong Gu, Jiakai Chen, Xinyi Cao, et al. arXiv:2611.31098, 2026.</li>
+    <li id="ref-2">RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments. Jinkun Liu, Yingze Wang, Situ Wang, et al. arXiv:2611.31002, 2026.</li>
     <li id="ref-3">Cléo: From Robot-Use To Robot-Dev Agents. Junyi Zhang, Wenli Xiao, Zihan Wang, et al. arXiv:2612.07934, 2026.</li>
     <li id="ref-4">MuJoCo: A physics engine for model-based control. Todorov, Erez, Tassa, IROS 2012.</li>
     <li id="ref-5">Robota: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents. NVIDIA technical report, 2026.</li>
