@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Narcissus — Practise in the Twin</title>
-<meta name="description" content="Narcissus — Real-to-Sim for Sim-to-Real: robot agents that rebuild their own physical twin from video, practise under real hardware quirks, and deploy straight to the real robot.">
-<meta property="og:title" content="Narcissus — Practise in the Twin">
-<meta property="og:description" content="Real-to-Sim for Sim-to-Real Across Any Video and Any Robot. Rebuild an executable physical twin from ordinary video, practise under real hardware quirks, and deploy straight to the real robot.">
+<title>Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution</title>
+<meta name="description" content="Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution. Turn ordinary robot video into a calibrated physical twin where agents evolve, deploy straight to real hardware, and learn from real feedback to improve the twin.">
+<meta property="og:title" content="Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution">
+<meta property="og:description" content="Turn ordinary video from any robot into a calibrated physical twin where agents evolve under real hardware quirks, deploy straight to the real robot, and learn from real feedback to improve the twin.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jin-cao-tma.github.io/narcissus/">
 <meta property="og:image" content="https://jin-cao-tma.github.io/narcissus/media/posters/bear/narcissus_v73_hero_poster.jpg">
@@ -39,7 +39,7 @@
     <li><a href="#worldmodel">The World Model Is Code</a></li>
     <li><a href="#idea">Simulators That Teach</a></li>
     <li><a href="#harness">The Narcissus Harness</a></li>
-    <li><a href="#loop">Practise In The Twin</a></li>
+    <li><a href="#loop">Evolve In The Twin</a></li>
     <li>
       <a href="#results">Results</a>
       <ul class="task-links">
@@ -61,7 +61,7 @@
 <main class="doc">
   <h1 id="top" class="hero-text">
     <span class="wordmark"><img class="wordmark-icon" src="media/narcissus_icon.png?v=v75" alt="">Narcissus</span>
-    <span class="paper-subtitle title-one-line">Practise in the Twin: Real-to-Sim for Sim-to-Real, Any Video, Any Robot</span>
+    <span class="paper-subtitle title-one-line">Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution</span>
   </h1>
   <p class="byline author-list">
     <span class="author-row">Jin Cao, Wenkun He, Shixun Huang, Haonan Ge, Yunze Liu<sup>+</sup>, Jing Wang<sup>+</sup></span>
@@ -88,10 +88,10 @@
   </div>
 
   <nav class="toc" aria-label="Contents">
-    <div><strong>Contents</strong> · <a href="#worldmodel">The World Model Is Code</a> · <a href="#idea">Simulators That Teach</a> · <a href="#harness">The Narcissus Harness</a> · <a href="#loop">Practise In The Twin</a> · <a href="#results">Results</a> · <a href="#limitations">Limitations</a> · <a href="#references">References</a> · <a href="#bibtex">BibTeX</a></div>
+    <div><strong>Contents</strong> · <a href="#worldmodel">The World Model Is Code</a> · <a href="#idea">Simulators That Teach</a> · <a href="#harness">The Narcissus Harness</a> · <a href="#loop">Evolve In The Twin</a> · <a href="#results">Results</a> · <a href="#limitations">Limitations</a> · <a href="#references">References</a> · <a href="#bibtex">BibTeX</a></div>
   </nav>
 
-  <p><strong>TL;DR:</strong> Most real-to-sim pipelines stop at making a pretty scene. Narcissus turns ordinary robot video into an executable physical twin where agents practise long tasks, stress-test against real hardware quirks, and deploy straight to the real robot. Fast physics drives training and rehearsal while photorealistic rendering stays offline, and every real run feeds back to keep the twin honest. Calibrated once on one task, the same camera-only controller completes <strong>six physical tasks</strong>—including five unseen shapes—with zero extra tuning and zero safety stops.</p>
+  <p><strong>TL;DR:</strong> Most real-to-sim pipelines stop at making a pretty replay. Narcissus turns ordinary video from any robot into a calibrated, executable physical twin built for <strong>sim-to-real agent evolution</strong>: agents evolve skills at high speed under real hardware quirks, deploy straight onto the real robot, and feed physical runs back to continually improve the twin. Calibrated once on one task, the same camera-only controller completes <strong>six physical tasks</strong>—including five unseen shapes—with zero extra tuning and zero safety stops.</p>
 
   <figure class="wide hero-single">
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/bear/narcissus_v73_hero_poster.jpg" style="aspect-ratio:16 / 9;object-fit:contain;background:#000" data-film>
@@ -101,7 +101,7 @@
   </figure>
 
   <p>Real-to-sim-to-real is an old promise, and coding agents have made its first half cheap: an agent can now rebuild a recorded scene or digital cousin as a simulation <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-14">[14]</a><a class="cite" href="#ref-15">[15]</a>. What follows is usually a one-way street. The world is built once, demonstrations are generated inside it, a policy is trained, and the agent leaves before hardware contact begins.</p>
-  <p>We hand the entire trip to the robot agent <a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-5">[5]</a> and make it a <strong>round trip that repeats</strong>. The agent rebuilds its workstation from video, practises long tasks under realistic hardware disturbances until failures turn into durable rules, deploys on the real robot, and replays real recordings back to correct the twin. Every real run makes the twin truer, and a truer twin makes the next rehearsal transfer further.</p>
+  <p>We hand the entire trip to the robot agent <a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-5">[5]</a> and make it a <strong>closed loop that learns from reality</strong>. The agent rebuilds its workstation from ordinary video, evolves long-horizon skills under realistic hardware disturbances, deploys straight onto the real robot, and replays real recordings back to refine the twin. Every real run makes the twin truer, and a truer twin makes the next round of agent evolution transfer further.</p>
 
   <!-- ==================== 1. WORLD MODEL IS CODE ==================== -->
   <h2 id="worldmodel" class="tagline"><span class="sec-num">01</span>The World Model Is Code.</h2>
@@ -130,8 +130,8 @@
 
   <figure class="cmp2">
     <div class="cmp2-col"><h3>Simulator As Data Factory</h3><div class="flowline"><span>World</span><i></i><span>Data</span><i></i><span>Policy</span><i></i><span class="dark">Robot</span></div></div>
-    <div class="cmp2-col"><h3>Simulator As Practice Field</h3><div class="flowline loopy"><span>Twin</span><i></i><span>Agent practises<small>failures → rules &amp; guards</small></span><i></i><span class="dark">Robot</span><b class="back"><span>real records correct the twin</span></b></div></div>
-    <figcaption>Left: the simulator produces data once, and the agent leaves before deployment. Right: the agent builds the twin, practises and stress-tests inside it, runs on real hardware, and feeds real records back to correct the twin.</figcaption>
+    <div class="cmp2-col"><h3>Simulator As Evolution Field</h3><div class="flowline loopy"><span>Twin</span><i></i><span>Agent evolves<small>failures → rules &amp; guards</small></span><i></i><span class="dark">Robot</span><b class="back"><span>real feedback improves the twin</span></b></div></div>
+    <figcaption>Left: the simulator produces data once, and the agent leaves before deployment. Right: the agent builds the twin, evolves and stress-tests inside it, runs on real hardware, and uses real feedback to keep improving the twin.</figcaption>
   </figure>
 
   <!-- ==================== 3. THE NARCISSUS HARNESS ==================== -->
@@ -174,8 +174,8 @@
     <figcaption>Eight-step real-to-sim-to-real trace on our physical two-arm MIT YAM workstation. Click any step to inspect.</figcaption>
   </figure>
 
-  <!-- ==================== 4. PRACTISE IN THE TWIN ==================== -->
-  <h2 id="loop" class="tagline"><span class="sec-num">04</span>Practise In The Twin.</h2>
+  <!-- ==================== 4. EVOLVE IN THE TWIN ==================== -->
+  <h2 id="loop" class="tagline"><span class="sec-num">04</span>Evolve In The Twin.</h2>
   <p>Given a real task, the agent rebuilds its workstation as an executable twin, rehearses and evolves skills from scratch inside the twin <a class="cite" href="#ref-5">[5]</a>, stress-tests against real hardware imperfections, checks every new layout offline before moving a motor, and deploys on hardware—feeding every real log straight back into the twin.</p>
 
   <figure class="rd wide">
@@ -195,7 +195,7 @@
           <div>
             <div class="rd-shot"><video src="media/cat35_sim_rehearsal.mp4" poster="media/posters/cat35_sim_rehearsal.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Bimanual Cat task rehearsal and rule evolution inside the twin"></video><span>evolve</span></div>
             <h3>Rehearse &amp; Evolve</h3>
-            <p>Practise in parallel; turn failures into rules.</p>
+            <p>Evolve in parallel; turn failures into rules.</p>
           </div>
         </div>
       </div>
@@ -370,7 +370,7 @@
   </div>
 
   <h4 class="demo-series" id="sim2real-alignment">Real-to-Sim <em>for</em> Sim-to-Real: Closing The Physical Gap</h4>
-  <p>Real-to-sim is not just about photorealism—a twin only pays off when training inside it transfers back to physical hardware. Replaying real motor trajectories through the twin exposes hidden arm, gripper, and contact mismatches and closes the physical replay gap by <strong>27×</strong>, bringing simulated tile landings right next to the robot’s own physical repeatability floor so policies practised in simulation run cleanly on the real workstation.</p>
+  <p>Real-to-sim is not just about photorealism—a twin only pays off when training inside it transfers back to physical hardware. Replaying real motor trajectories through the twin exposes hidden arm, gripper, and contact mismatches and closes the physical replay gap by <strong>27×</strong>, bringing simulated tile landings right next to the robot’s own physical repeatability floor so policies evolved in simulation run cleanly on the real workstation.</p>
 
   <figure class="wide">
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/real_vs_bare_vs_aligned_replay.jpg?v=10" style="aspect-ratio:10 / 3;width:100%;display:block;border-radius:10px;background:#111;object-fit:contain" data-film>
@@ -436,7 +436,7 @@
 
   <!-- 5.4 BIMANUAL PENCIL DRAWING -->
   <h3 id="drawing" class="subtag">Bimanual Pencil Drawing</h3>
-  <p>To test long-horizon, contact-rich dexterity beyond pick-and-place, both arms hold physical pencils purely by friction and deposit graphite only where contact physics measures tip pressure on paper. Practising inside the twin across <strong>200 rounds</strong>, the agent sketches a full bimanual portrait with zero pencil drops while discovering reusable shading and hatching rules along the way.</p>
+  <p>To test long-horizon, contact-rich dexterity beyond pick-and-place, both arms hold physical pencils purely by friction and deposit graphite only where contact physics measures tip pressure on paper. Evolving inside the twin across <strong>200 rounds</strong>, the agent sketches a full bimanual portrait with zero pencil drops while discovering reusable shading and hatching rules along the way.</p>
 
   <div class="wide films demo-grid">
     <figure>
@@ -591,7 +591,7 @@
       <button type="button" class="copy-btn" data-copy="bibtex-entry" aria-label="Copy BibTeX citation">Copy</button>
     </div>
     <pre id="bibtex-entry"><code>@misc{cao2026narcissus,
-  title        = {Narcissus: Real-to-Sim for Sim-to-Real Across Any Video and Any Robot},
+  title        = {Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution},
   author       = {Jin Cao and Wenkun He and Shixun Huang and Haonan Ge and Yunze Liu and Jing Wang and Yunong Liu and Peter Yichen Chen and Zhen Dong and Yuke Zhu and Linxi "Jim" Fan and Song Han and Han Cai},
   year         = {2026},
   howpublished = {\url{https://jin-cao-tma.github.io/narcissus/}},
@@ -602,7 +602,7 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <div class="footer-brand"><strong>Narcissus</strong> · Practise in the Twin: Real-to-Sim for Sim-to-Real</div>
+    <div class="footer-brand"><strong>Narcissus</strong> · Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution</div>
     <div class="footer-links">
       <a href="#top">Back to top</a>
       <a href="#harness">Harness</a>
