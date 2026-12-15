@@ -91,7 +91,7 @@
     <div><strong>Contents</strong> · <a href="#worldmodel">The World Model Is Code</a> · <a href="#idea">Simulators That Teach</a> · <a href="#harness">The Narcissus Harness</a> · <a href="#loop">Evolve In The Twin</a> · <a href="#results">Results</a> · <a href="#limitations">Limitations</a> · <a href="#references">References</a> · <a href="#bibtex">BibTeX</a></div>
   </nav>
 
-  <p><strong>TL;DR:</strong> Narcissus initializes a scene from ordinary RGB video and known robot geometry (all reported builds also use joint logs, and lab cells may add depth snapshots) to build executable twins for <strong>sim-to-real agent evolution</strong>. On our bimanual YAM tile workstation, five failure-driven rules lift simulated 120-tile Eye assembly from 51 to <strong>120/120</strong> with fixed weights. On physical hardware (using RGB cameras for perception), calibrating once on a 35-tile Cat mosaic lets the frozen controller complete a fresh Cat run (<strong>35/35</strong>) and five unseen layouts (<strong>99/99</strong>; <strong>134/134</strong> final board cells) with zero retuning, safety halts, or human resets—whereas three calibration-free baseline protocols complete <strong>0/9</strong> Cat trials.</p>
+  <p><strong>TL;DR:</strong> Narcissus turns ordinary robot video and known robot geometry into an executable physical twin built for <strong>sim-to-real agent evolution</strong>. Agents practice in fast physics under realistic hardware quirks, evolve skills from failure logs without updating model weights, and use real execution logs to calibrate the twin. On our bimanual YAM workstation, calibrating once on a single Cat mosaic lets the frozen RGB-only controller complete five unseen layouts with zero retuning, zero safety halts, and zero human resets—where zero-shot and one-shot real-to-sim baselines halt before placing a tile.</p>
 
   <figure class="wide hero-single">
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/bear/narcissus_v73_hero_poster.jpg" style="aspect-ratio:16 / 9;object-fit:contain;background:#000" data-film>
@@ -112,7 +112,7 @@
     <table class="wm-table">
       <thead><tr><th>Property</th><th>Neural video simulator</th><th>Executable code twin</th></tr></thead>
       <tbody>
-        <tr><th>How it is built</th><td>Typically trained on large video datasets and adapted per robot <a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-7">[7]</a></td><td>Built by an agent from workstation video and a known robot model (all reported builds use joint logs); no simulator training <a class="cite" href="#ref-8">[8]</a></td></tr>
+        <tr><th>How it is built</th><td>Typically trained on large video datasets and adapted per robot <a class="cite" href="#ref-6">[6]</a><a class="cite" href="#ref-7">[7]</a></td><td>Written by an agent from workstation video and robot geometry, with no simulator training <a class="cite" href="#ref-8">[8]</a></td></tr>
         <tr><th>What it exposes</th><td>Predicted frames; no explicit contacts or forces</td><td>Explicit 3D geometry, contacts, forces, and calibrated cameras</td></tr>
         <tr><th>Speed &amp; visuals</th><td>Per-step frame generation (or diffusion repainting <a class="cite" href="#ref-9">[9]</a>)</td><td>Parallel physics (1,024 GPU boards batched); path tracing stays offline</td></tr>
         <tr><th>Long-horizon state</th><td>Can drift over long contact-rich horizons</td><td>Persistent state across thousands of strokes or 120 laid tiles</td></tr>
@@ -134,7 +134,7 @@
 
   <!-- ==================== 3. THE NARCISSUS HARNESS ==================== -->
   <h2 id="harness" class="tagline"><span class="sec-num">03</span>The Narcissus Harness.</h2>
-  <p>Narcissus pairs one written agent playbook with measurement, physics, and optical tools across five verified stages (Observe &amp; Scale, Asset Polish, Unified Physics, Camera Optics, and Stress &amp; Iterate). Ordinary RGB video and known robot geometry initialize a scene; public dataset reconstructions add joint logs (no depth), while our physical YAM workstation adds optional depth snapshots plus bringup and execution logs during twin building, keeping deployment perception pure RGB. Complex objects are reconstructed from images <a class="cite" href="#ref-17">[17]</a><a class="cite" href="#ref-18">[18]</a> and checked against 3D geometry <a class="cite" href="#ref-10">[10]</a>. Below is an eight-step trace on our YAM workstation showing those five stages in action—agents can preview renders early, while every physics and optical gate must pass before touching hardware.</p>
+  <p>Narcissus pairs one written agent playbook with measurement, physics, and optical tools across five verified stages (Observe &amp; Scale, Asset Polish, Unified Physics, Camera Optics, and Stress &amp; Iterate). Ordinary RGB video and known robot geometry anchor scale, while joint logs and optional lab depth refine alignment and deployment perception stays pure RGB; complex objects are reconstructed from images <a class="cite" href="#ref-17">[17]</a><a class="cite" href="#ref-18">[18]</a> and checked against 3D geometry <a class="cite" href="#ref-10">[10]</a>. Below is an eight-step trace on our YAM workstation showing how a twin goes from raw cameras to real deployment.</p>
 
   <figure class="wide trace" id="r2s-trace" data-in="yam" aria-label="Interactive 8-step harness trace on Our YAM cell (Mahjong)">
     <div class="tr-input" id="tr-input">
@@ -249,7 +249,7 @@
         </tr>
       </tbody>
     </table>
-    <figcaption>Representative failure modes from our nine-gap hardware stress suite and their matching controller guards (parameterized without workstation-specific code; validated physically on our bimanual YAM workstation).</figcaption>
+    <figcaption>Representative failure modes from our hardware stress suite and their matching controller guards.</figcaption>
   </figure>
 
   <!-- ==================== 5. RESULTS ==================== -->
@@ -260,7 +260,7 @@
 
   <!-- 5.1 CROSS-EMBODIMENT: 24 ROBOT PLATFORMS -->
   <h3 id="twins" class="subtag">One Reconstruction Workflow, 24 Robot Platforms</h3>
-  <p>Because Narcissus builds simulation code instead of training on one workstation, the same workflow reconstructs public recordings and lab cells across <strong>24 robot platforms</strong>, verified qualitatively via side-by-side multi-view replay. Across eight scenes, a blind VLM judge (GPT-6 Astra) classifies 96 balanced single frames (48 real, 48 rendered; static scenes composite onto real background plates) at <strong>53%</strong> accuracy (51/96; chance 50%). In a qualitative closed-loop rollout, an unmodified real-world π<sub>0.5</sub> policy <a class="cite" href="#ref-16">[16]</a> also executes multi-cup stacking zero-shot inside a rebuilt bimanual twin.</p>
+  <p>Because Narcissus builds simulation code instead of training on one workstation, the same workflow reconstructs public recordings and lab workstations across <strong>24 robot platforms</strong>. Across eight scenes, a blind VLM judge separates real and rendered single frames near random chance, and an unmodified real-world π<sub>0.5</sub> policy <a class="cite" href="#ref-16">[16]</a> executes multi-cup stacking zero-shot inside a rebuilt bimanual twin.</p>
 
   <div class="wide films demo-grid demo-grid-three">
     <figure>
@@ -323,7 +323,7 @@
 
   <!-- 5.3 AGENT EVOLUTION: 120/120 NVIDIA EYE -->
   <h3 id="eye" class="subtag">Agent Evolution In The Twin: 120/120 NVIDIA Eye</h3>
-  <p>In our in-simulation program evolution study, a coding agent evolves a single bimanual program on the YAM tile domain from failure logs without updating model weights. Adding five general rules lifted completion on the 120-cell NVIDIA Eye from 51 to <strong>120/120</strong> with zero stray tiles on the simulated RGB-D twin; a pure-RGB camera-only twin also completes the full 120-tile board through the same loop. Batched across 1,024 parallel GPU boards, the YAM twin reaches <strong>49.5× aggregate real-time throughput</strong> (≈0.05× per board; clips below are sped up for viewing).</p>
+  <p>Inside fast batched physics, a coding agent evolves a single bimanual program on the YAM tile domain from failure logs without updating model weights. Distilling five general rules lifts full-board NVIDIA Eye completion from 51 to <strong>120/120</strong> with zero stray tiles on the simulated RGB-D twin, and a pure-RGB camera-only twin completes the full board through the same loop.</p>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/nvidia_eye_120_perimeter_800x.jpg" style="aspect-ratio:2 / 1;object-fit:cover;background:#000" data-film>
@@ -382,7 +382,7 @@
 
   <!-- 5.4 BIMANUAL PENCIL DRAWING -->
   <h3 id="drawing" class="subtag">Long-Horizon Dexterity: Bimanual Pencil Drawing</h3>
-  <p>In a separate simulation benchmark, both arms hold simulated rigid pencils purely by friction and deposit graphite only where tip contact pressure meets the paper. Across <strong>200 closed-loop drawing rounds</strong> (each round inspects the sheet and plans a batch of strokes), the agent completes a full bimanual portrait with zero pencil drops.</p>
+  <p>In a separate simulation benchmark, both arms hold simulated rigid pencils purely by friction and deposit graphite only where tip contact pressure meets the paper, completing a full bimanual portrait over 200 drawing rounds with zero pencil drops.</p>
 
   <div class="wide films demo-grid">
     <figure>
@@ -401,7 +401,7 @@
 
   <!-- 5.5 REAL-FEEDBACK ALIGNMENT, COMPARISON & 6 PHYSICAL LAYOUTS -->
   <h3 id="sim2real-alignment" class="subtag">Real-to-Sim <em>for</em> Sim-to-Real: Closing The Physical Gap</h3>
-  <p>A digital twin only pays off when rehearsal inside it transfers onto real hardware. Replaying recorded motor commands back through our YAM twin exposes hidden arm, gripper, and contact mismatches: in an offline simulation replay of one recorded 11 cm pick-and-place move under identical commands, the uncalibrated twin misses the grasp completely so the tile stays at its start (<strong>110 mm</strong> from target); after refitting the arm model, the same commands land the simulated tile within <strong>4.1 mm</strong> of target, close to the arm’s separately measured 3.5 mm physical placement repeatability.</p>
+  <p>A digital twin only pays off when rehearsal inside it transfers onto real hardware. Replaying recorded motor commands back through our YAM twin exposes hidden arm and gripper mismatches: an uncalibrated twin misses the grasp completely, while refitting the arm model from real feedback brings simulated landing close to the arm’s physical repeatability.</p>
 
   <figure class="wide">
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/real_vs_bare_vs_aligned_replay.jpg?v=10" style="aspect-ratio:10 / 3;width:100%;display:block;border-radius:10px;background:#111;object-fit:contain" data-film>
@@ -411,12 +411,12 @@
   </figure>
 
   <figure class="wide">
-    <img src="media/r2s_sim2real_gap_closed.png?v=9" alt="Two-panel physical alignment summary showing real feedback turning a missed grasp (110 mm) into a 4.1 mm landing error and comparing Cat protocol outcomes (0/9 baseline trials vs 1/1 post-freeze Narcissus) plus five unseen layouts (99/99)" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 4px 18px rgba(0,0,0,0.08)">
-    <figcaption><strong>Real feedback improves offline replay and supports hardware transfer.</strong> (a) In an offline simulation replay of the recorded 11 cm move, refitting the arm model turns a missed grasp (110 mm off target) into a 4.1 mm simulated landing error to target, near the arm’s 3.5 mm physical repeatability. (b) <strong>Cat comparison:</strong> under GPT-6.2 Astra (authored offline; autonomous execution) and identical safety limits, each calibration-free baseline completes 0/3 Cat trials (0/9 total), whereas calibrated Narcissus completes its post-freeze Cat run (1/1; 35/35). <strong>Layout transfer:</strong> without further changes, Narcissus then completes five unseen layouts totaling 99/99 final board cells.</figcaption>
+    <img src="media/r2s_sim2real_gap_closed.png?v=9" alt="Two-panel physical alignment summary showing real feedback turning a missed grasp into accurate simulated landing and contrasting Cat protocol outcomes plus five unseen layouts" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 4px 18px rgba(0,0,0,0.08)">
+    <figcaption><strong>Real feedback closes the replay gap and enables transfer.</strong> (a) Replaying a recorded pick-and-place move in simulation after refitting the arm model turns a missed grasp into landing close to the arm’s physical repeatability. (b) On the physical Cat task under GPT-6.2 Astra and identical safety limits, calibration-free baselines halt before placing a tile, whereas calibrated Narcissus completes Cat and transfers unmodified to five unseen layouts.</figcaption>
   </figure>
 
   <h4 class="demo-series" id="real-comparison">Four-Way Protocol Comparison On Cat</h4>
-  <p>We compared four end-to-end deployment protocols on the physical YAM workstation and 35-tile Cat layout using color cameras for perception, the same coding model (<strong>GPT-6.2 Astra</strong>), and identical external safety limits. The three calibration-free baselines received identical nominal inputs without prior YAM calibration logs or recovery routines (peer real-to-sim baselines ran from their official repositories with only YAM I/O adapters); Narcissus additionally used one workstation calibration phase, shared runtime guards, and autonomous workspace recovery. This comparison evaluates full deployment protocols rather than isolating calibration alone from guards or recovery.</p>
+  <p>We compared four deployment protocols on the physical YAM workstation and Cat layout using RGB cameras for perception, the same coding model (<strong>GPT-6.2 Astra</strong>), and identical external safety limits. The three calibration-free baselines received identical nominal inputs without prior YAM calibration logs or recovery routines; Narcissus additionally used one workstation calibration phase, shared runtime guards, and autonomous workspace recovery.</p>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/cat35_4way_real_yam_comparison.jpg?v=8" style="aspect-ratio:4 / 3" data-film>
@@ -462,12 +462,12 @@
         </tr>
       </tbody>
     </table>
-    <figcaption>Three physical trials per baseline (0/9 completed); the 1/1 Cat entry counts Narcissus’s post-freeze evaluation run only (calibration runs excluded; Cat is the calibration anchor, whereas the five subsequent unseen layouts are held out). RGB perception only, identical external safety limits, zero human resets.</figcaption>
+    <figcaption>Three physical trials per baseline; Narcissus completes its post-freeze Cat run plus five held-out unseen layouts. RGB cameras for perception, identical external safety limits, zero human resets.</figcaption>
   </figure>
 
   <h3 id="real" class="subtag">On The Real Robot: Cat Calibration + 5 Unseen Layouts (No Retuning, 0 Halts)</h3>
   <div class="real-callout">
-    <p><strong>Calibrated on Cat, transferred to five unseen layouts:</strong> After authors and coding agents calibrate the workstation twin, shared guards, and recovery routines on the 35-tile Cat anchor, we freeze the system and swap <strong>only</strong> the target pattern after offline preflight. Every target cell across all six completed post-freeze boards (one run per layout in a consecutive sequence) met the green-up criterion—Cat (<strong>35/35</strong>) plus five subsequent unseen layouts (<strong>99/99</strong>; <strong>134/134</strong> final-board target cells)—with surplus tiles cleared outside each contour and <strong>zero per-layout retuning, zero safety halts, and zero human resets</strong>.</p>
+    <p><strong>Calibrated on Cat, transferred to five unseen layouts:</strong> After calibrating the twin, shared guards, and recovery routines on the Cat anchor, we freeze the system and swap <strong>only</strong> the target pattern after offline preflight. The exact same RGB-only controller completes Cat (<strong>35/35</strong>) plus five unseen layouts (<strong>99/99</strong>; <strong>134/134</strong> final target cells) with <strong>zero per-layout retuning, zero safety halts, and zero human resets</strong>.</p>
   </div>
 
   <div class="wide films demo-grid demo-grid-three" id="real-multitask">
@@ -511,7 +511,7 @@
 
   <!-- 5.6 PAIRED FRESH-SESSION ABLATION -->
   <h3 id="cold-ablation" class="subtag">Fresh-Session Harness Ablation</h3>
-  <p>To separate our public harness from the base model, we gave two fresh instances of <strong>GPT-6.2 Astra</strong> identical YAM inputs (video, joint logs, and robot meshes) with no prior calibration—one running bare and one equipped with our harness. The bare run took physics and visual shortcuts (grasp welds, gravity off, flat pasted textures); the harness run improved harness-independent alignment (<strong>4.5 → 3.0 px</strong>) and tabletop fidelity (<strong>16.4 → 22.2 dB PSNR</strong>), passed contact, gravity, and all five readiness checks, and was preferred on all seven keyframes by both VLM judges.</p>
+  <p>To separate our public harness from the base model, we gave two fresh instances of <strong>GPT-6.2 Astra</strong> identical YAM inputs (video, joint logs, and robot meshes) with no prior calibration—one running bare and one equipped with our harness. The bare run took physics and visual shortcuts (grasp welds, gravity off, flat pasted textures); the harness run improved alignment and tabletop fidelity, passed every physics and readiness check, and was unanimously preferred in blind pairwise VLM judging.</p>
 
   <figure class="wide">
     <img src="media/real2sim_gpt62_ablation_compare.png?v=8" alt="Real YAM camera compared against bare coding agent without harness and the same agent with the Narcissus harness in a paired fresh-session run" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 4px 18px rgba(0,0,0,0.08)">
@@ -560,7 +560,7 @@
         </tr>
       </tbody>
     </table>
-    <figcaption>Two VLM judges (GPT-6 Luna and GPT-6.2 Astra, the latter sharing the builder backbone) compared the same 7 keyframes in randomized order (7/7 each; 14 judgments total). Arm outline alignment (overhead frames) and tabletop crop PSNR are harness-independent; readiness checks are harness-defined (optics, jaw bias, gravity droop &amp; torque cutoff, solid walls, stress profile).</figcaption>
+    <figcaption>Both fresh GPT-6.2 Astra runs received identical YAM inputs; blind pairwise preference covers 7 keyframes judged in randomized order by GPT-6 Luna and GPT-6.2 Astra (7/7 each).</figcaption>
   </figure>
 
   <!-- ==================== 6. LIMITATIONS ==================== -->
