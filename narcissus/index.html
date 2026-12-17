@@ -284,7 +284,14 @@
 
   <!-- 5.2 RIGID & DEFORMABLE PHYSICS -->
   <h3 id="softtoy" class="subtag">Rigid &amp; Deformable Physics</h3>
-  <p>Real manipulation is not just rigid blocks—robots routinely handle plush toys that sag between two fingers, dangling cables, and paper sheets that drift in air before settling flat. Building on recent deformable real-to-sim and interactive soft-body methods <a class="cite" href="#ref-8">[8]</a><a class="cite" href="#ref-9">[9]</a><a class="cite" href="#ref-10">[10]</a>, our harness simulates rigid bodies, elastic plush volumes, cables, and thin sheets inside one shared contact solver where grasps rely purely on friction with zero artificial welds.</p>
+  <p>Real manipulation is not just rigid blocks—robots routinely handle soft food like toast slices that compress between fingers, plush toys that sag under gravity, dangling cables, and paper sheets that drift in air before settling flat. Building on recent deformable real-to-sim and interactive soft-body methods <a class="cite" href="#ref-8">[8]</a><a class="cite" href="#ref-9">[9]</a><a class="cite" href="#ref-10">[10]</a>, our harness simulates rigid bodies, elastic plush volumes, soft bread, cables, and thin sheets inside one shared contact solver where grasps rely purely on friction with zero artificial welds.</p>
+
+  <figure class="film-one">
+    <video preload="none" muted loop playsinline controls poster="media/posters/bear/toast_real_vs_sim_rtx.jpg" style="aspect-ratio:16 / 9" data-film>
+      <source data-src="media/bear/toast_real_vs_sim_rtx.mp4" type="video/mp4">
+    </video>
+    <figcaption><strong>Soft toast transfer (1×, real top | twin bottom):</strong> Three synchronized camera views (overhead, left wrist, right wrist) as a bimanual YAM arm lifts two soft toast slices from a toaster onto a tray—matching contact deformation, metallic reflections, and calibrated camera optics across all three views.</figcaption>
+  </figure>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/bear/paper_rtx_f025.jpg" style="aspect-ratio:16 / 9" data-film>
