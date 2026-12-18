@@ -90,7 +90,8 @@
     <div><strong>Contents</strong> · <a href="#idea">Simulators That Teach</a> · <a href="#harness">The Narcissus Harness</a> · <a href="#loop">Evolve In The Twin</a> · <a href="#results">Results</a> · <a href="#limitations">Limitations</a> · <a href="#references">References</a> · <a href="#bibtex">BibTeX</a></div>
   </nav>
 
-  <p><strong>TL;DR:</strong> Narcissus builds <strong>closed-loop Code World Models</strong> from ordinary robot video and known robot geometry—<strong>real-to-sim for sim-to-real agent evolution</strong>. Agents practice in fast physics under realistic hardware quirks, evolve skills from failure logs without updating model weights, and calibrate the twin’s physical parameters from real execution logs until simulation matches hardware. On our bimanual YAM workstation, calibrating once on a single Cat mosaic lets the frozen RGB-only controller complete five unseen layouts with zero retuning, zero safety halts, and zero human resets—where zero-shot and one-shot real-to-sim baselines halt before placing a tile.</p>
+  <p><strong>TL;DR:</strong> Narcissus is an open-source framework that turns ordinary robot video and a robot’s 3D CAD model into an editable physics simulator written as code (a <strong>Code World Model</strong>). Rather than stopping at a one-way visual replay, it closes the full <strong>real-to-sim-to-real</strong> loop: coding agents practice and improve robot controllers inside fast physics without updating model weights, deploy them to physical hardware, and feed real execution logs back to calibrate the simulator until it matches the physical robot.</p>
+  <p>We validate this closed loop on our physical two-arm tabletop robot (<strong>YAM</strong>), where the robot flips scattered mahjong tiles green-side up to assemble pixel-art mosaics using RGB cameras alone. Calibrating once on a single 35-tile Cat pattern allows the frozen controller to complete Cat and five unseen patterns on real hardware with zero retuning, zero safety halts, and zero human resets—whereas zero-shot and open-loop real-to-sim baselines halt before placing a single tile.</p>
 
   <figure class="wide hero-single">
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/bear/narcissus_v73_hero_poster.jpg" style="aspect-ratio:16 / 9;object-fit:contain;background:#000" data-film>
@@ -99,11 +100,13 @@
     <figcaption>From real footage to executable twins (simulated replays &amp; stress scenes): clearing tiles, dropping thin paper, drawing a bimanual portrait, grasping a plush toy across four robots, and lifting a deformable narcissus by pure friction.</figcaption>
   </figure>
 
-  <p>Real-to-sim pipelines and coding agents have made building a visual robot simulation cheap <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-11">[11]</a><a class="cite" href="#ref-12">[12]</a>, yet most workflows still run one way: reconstruct once, generate data, and stop before hardware contact. Narcissus pairs authors and coding agents across the full loop <a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-5">[5]</a>: rebuild the workstation from video, refine skills in fast physics under realistic hardware quirks, calibrate the twin and controller on an anchor task from hardware logs, and freeze the controller for autonomous multi-layout execution.</p>
+  <p>Recent real-to-sim pipelines and coding agents have made it much easier to reconstruct a visual robot scene from video <a class="cite" href="#ref-1">[1]</a><a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-11">[11]</a><a class="cite" href="#ref-12">[12]</a>. Yet most pipelines remain <strong>open-loop</strong>: they build a simulator once, generate synthetic training trajectories, and stop before testing whether a controller actually survives contact with real hardware.</p>
+  <p>Narcissus closes that gap by organizing both simulation building and controller improvement around a single feedback loop <a class="cite" href="#ref-3">[3]</a><a class="cite" href="#ref-5">[5]</a>. Given workstation footage, a coding agent builds an executable digital twin, stress-tests and improves the robot’s control program inside fast physics, and then uses real hardware logs from one calibration task to fix physical mismatches between simulation and reality.</p>
 
   <!-- ==================== 1. SIMULATORS THAT TEACH ==================== -->
   <h2 id="idea" class="tagline"><span class="sec-num">01</span>Simulators That Teach.</h2>
-  <p><strong>One-way data factory vs. closed evolution field.</strong> When a simulator is built once for trajectory generation and left behind at deployment (as in typical one-way data-generation pipelines <a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-12">[12]</a>), real motor lag, camera drift, or tight clearances break controllers with no fast loop to update the model. Inside an executable code twin <a class="cite" href="#ref-6">[6]</a>, the agent compares candidate rules across parallel worlds, branches straight from rare failure instants, and replays physical logs back so real hardware keeps refining the twin.</p>
+  <p><strong>From one-way data factories to closed-loop practice grounds.</strong> In a typical open-loop pipeline <a class="cite" href="#ref-2">[2]</a><a class="cite" href="#ref-12">[12]</a>, the simulator is treated as a static dataset generator. The moment a deployed robot runs into unmodeled motor lag, camera drift, or tight table clearances, there is no fast way to trace the failure back to the simulator and fix it.</p>
+  <p>Representing the digital twin as explicit simulation code changes how agents learn <a class="cite" href="#ref-6">[6]</a>. Because every object pose, contact parameter, and camera model lives in readable code, an agent can test candidate control fixes across parallel simulated worlds, jump straight back to rare failure moments, and replay physical robot logs to measure and correct physical errors directly.</p>
 
   <figure class="cmp2">
     <div class="cmp2-col"><h3>Simulator As Data Factory</h3><div class="flowline"><span>World</span><i></i><span>Data</span><i></i><span>Policy</span><i></i><span class="dark">Robot</span></div></div>
@@ -113,7 +116,9 @@
 
   <!-- ==================== 3. THE NARCISSUS HARNESS ==================== -->
   <h2 id="harness" class="tagline"><span class="sec-num">02</span>The Narcissus Harness.</h2>
-  <p>Narcissus pairs one written agent playbook with measurement, physics, and optical tools across five verified stages (Observe &amp; Scale, Asset Polish, Unified Physics, Camera Optics, and Stress &amp; Iterate). Ordinary RGB video and known robot geometry anchor scale, while joint logs and optional lab depth refine alignment and deployment perception stays pure RGB; complex objects are reconstructed from images <a class="cite" href="#ref-14">[14]</a><a class="cite" href="#ref-15">[15]</a> and checked against 3D geometry <a class="cite" href="#ref-7">[7]</a>. Once built, execution stays decoupled: agent evolution, parallel evaluation, and hardware stress tests run on fast MuJoCo physics <a class="cite" href="#ref-4">[4]</a>, while path tracing (Blender Cycles or NVIDIA Omniverse RTX) and real-camera optics run offline on saved trajectories. Below is an eight-step trace on our YAM workstation showing how a twin goes from raw cameras to real deployment.</p>
+  <p>A bare coding agent asked to build a physics simulator from video routinely takes shortcuts—such as turning off gravity, pasting flat background images over 3D objects, or using artificial <em>grasp welds</em> (rigidly gluing an object to the gripper in code instead of simulating real finger friction). To prevent these shortcuts, Narcissus provides a reusable <strong>harness</strong>: a written playbook paired with measurement, physics, and optical verification tools that guide the agent step by step.</p>
+  <p><strong>Inputs and five verified stages.</strong> The agent starts from ordinary RGB video and the robot’s known 3D geometry (URDF/meshes), plus synchronized joint logs and optional depth captures when available on the workstation—while deployment perception remains pure RGB. It builds the twin across five gated stages: <em>Observe &amp; Scale</em> (camera calibration and metric scale), <em>Asset Polish</em> (reconstructing object meshes from images <a class="cite" href="#ref-14">[14]</a><a class="cite" href="#ref-15">[15]</a> and checking 3D alignment <a class="cite" href="#ref-7">[7]</a>), <em>Unified Physics</em> (friction contact for rigid and deformable objects), <em>Camera Optics</em> (matching real lens blur, noise, and exposure), and <em>Stress &amp; Iterate</em> (hardware quirk rehearsal).</p>
+  <p><strong>Decoupled speed and visual realism.</strong> Once built, control and rendering stay cleanly separated. Agent training, parallel rollouts, and hardware stress tests run inside fast MuJoCo physics <a class="cite" href="#ref-4">[4]</a> without waiting on photorealistic frames; path tracing (Blender Cycles or NVIDIA Omniverse RTX) and real-camera optical post-processing run offline on saved trajectories. Below is an interactive eight-step trace showing how the agent builds and deploys a twin for our two-arm YAM workstation.</p>
 
   <figure class="wide trace" id="r2s-trace" data-in="yam" aria-label="Interactive 8-step harness trace on Our YAM cell (Mahjong)">
     <div class="tr-input" id="tr-input">
@@ -153,7 +158,7 @@
 
   <!-- ==================== 4. EVOLVE IN THE TWIN ==================== -->
   <h2 id="loop" class="tagline"><span class="sec-num">03</span>Evolve In The Twin.</h2>
-  <p>Our running task on the bimanual YAM workstation: two robot arms flip scattered two-sided mahjong tiles green-side up and seat them into a target pixel mosaic—35 cells for the Cat anchor and up to 120 cells for the simulated NVIDIA Eye.</p>
+  <p>To test whether a rebuilt digital twin actually helps a robot succeed on hardware, we use a contact-rich tabletop benchmark on our two-arm <strong>YAM</strong> workstation. Starting from scattered two-sided mahjong tiles, both arms must pick up tiles, flip white-side tiles green-side up, and seat them accurately into a target pixel-art mosaic—35 tiles for our physical <strong>Cat</strong> calibration pattern and up to 120 tiles for our simulated <strong>NVIDIA Eye</strong> benchmark.</p>
 
   <figure class="rd wide">
     <div class="rd-row">
@@ -192,9 +197,9 @@
     <figcaption>Two nested loops drive transfer on the 35-tile Cat task. Top (Sim loop): failures during rehearsal and stress testing become general rules. Bottom (Real loop): physical logs replay through the twin to tighten physics and shared safety guards.</figcaption>
   </figure>
 
-  <p id="rule-loop" class="rd-step-head"><strong>The Sim Loop.</strong> Inside the twin, the agent inspects every failure, proposes a general rule, and keeps it only when matched-seed test runs improve—without retraining any weights. Before touching hardware, it stress-tests the controller against realistic motor delay, alignment drift, arm sag, and flickering lighting so everyday quirks break in simulation first.</p>
+  <p id="rule-loop" class="rd-step-head"><strong>The Sim Loop (improving the controller without retraining weights).</strong> Inside the digital twin, the coding agent runs the current robot program, inspects failure logs (such as slipped grasps or knocked tiles), and edits the control code to add a general rule or safety check. Each edit is kept only if it improves completion across the same set of randomized test layouts. Before touching the physical robot, the twin also runs a <em>hardware stress suite</em>—injecting realistic motor delay, camera alignment drift, arm sag under gravity, and lighting flicker so everyday hardware quirks fail in simulation first.</p>
 
-  <p id="real-loop" class="rd-step-head"><strong>The Real Loop.</strong> During bringup and Cat calibration, physical logs refit the twin and refine the shared controller, guards, and recovery routines. We then freeze the entire system: for evaluation, we swap only the target layout, pass offline kinematic preflight (reachability, frame clearance, and camera visibility), and run Cat followed by five unseen layouts with zero updates between runs.</p>
+  <p id="real-loop" class="rd-step-head"><strong>The Real Loop (calibrating the twin from physical logs).</strong> Once the controller succeeds in stressed simulation, we deploy it on the physical YAM workstation for a single calibration task (the 35-tile Cat mosaic). Real execution logs expose remaining hardware mismatches—such as asymmetric gripper jaws or arm droop—which we feed back to refit the simulator’s physical parameters and tighten shared recovery routines. After this single calibration phase, we freeze the entire codebase: for each new pattern, we swap only the target layout coordinates, run an offline geometric check (<em>kinematic preflight</em>) to verify reachability and camera visibility, and execute autonomously on hardware with zero updates between runs.</p>
 
   <figure class="wm wide" id="sim2real-stress">
     <table class="wm-table compact">
@@ -202,33 +207,33 @@
         <tr>
           <th style="width:24%">Hardware quirk</th>
           <th style="width:38%">What goes wrong on the real robot</th>
-          <th style="width:38%">Controller guard &amp; calibration</th>
+          <th style="width:38%">How the controller &amp; twin handle it</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <th style="white-space:normal">Motor delay</th>
-          <td>Real joints respond slightly behind command, which makes naive controllers wobble or dip into the table during lifts.</td>
-          <td>Per-joint delay estimation, phase-lead damping, and paced lifts keep motions smooth.</td>
+          <td>Real joints lag slightly behind commands, causing naive motions to wobble or dip into the table during lifts.</td>
+          <td>Estimate per-joint lag, add anticipatory damping, and pace vertical lifts smoothly.</td>
         </tr>
         <tr>
           <th style="white-space:normal">Base &amp; camera drift</th>
-          <td>Small shifts in camera or arm alignment cause missed picks and off-center placements.</td>
-          <td>Local visual search priors and closed-loop landing corrections absorb offsets.</td>
+          <td>Small shifts in camera or arm mounting cause missed picks and off-center placements.</td>
+          <td>Use local visual search around expected tile poses and closed-loop landing corrections.</td>
         </tr>
         <tr>
           <th style="white-space:normal">Gravity sag &amp; lighting flicker</th>
-          <td>Loaded arms sag below commanded height, and camera auto-exposure flicker triggers false grasp misses.</td>
-          <td>Bringup sag compensation and reference-patch exposure locking stabilize height and lighting.</td>
+          <td>Loaded arms sag below commanded height, and camera auto-exposure flicker triggers false grasp-failure detections.</td>
+          <td>Measure and offset static arm sag during initial setup, and lock exposure against a neutral reference patch on the table.</td>
         </tr>
         <tr>
           <th style="white-space:normal">Gripper bias &amp; table boundaries</th>
-          <td>Asymmetric jaws tip or drop tiles on close, and wide swings can clip the enclosure or block the overhead camera.</td>
-          <td>We calibrate each jaw, close gradually, and check planned motions for enclosure and camera clearance.</td>
+          <td>Asymmetric gripper jaws tip or drop tiles on close, and wide arm swings can hit the enclosure or block the overhead camera.</td>
+          <td>Calibrate each jaw offset, close fingers gradually, and verify enclosure and camera clearance before moving.</td>
         </tr>
       </tbody>
     </table>
-    <figcaption>Representative failure modes from our hardware stress suite and their matching controller guards.</figcaption>
+    <figcaption>Four common physical failure modes simulated in our hardware stress suite and their matching controller fixes.</figcaption>
   </figure>
 
   <!-- ==================== 5. RESULTS ==================== -->
@@ -239,7 +244,8 @@
 
   <!-- 5.1 CROSS-EMBODIMENT: 24 ROBOT PLATFORMS -->
   <h3 id="twins" class="subtag">One Reconstruction Workflow, 24 Robot Platforms</h3>
-  <p>Because Narcissus builds simulation code instead of training on one workstation, the same workflow reconstructs public recordings and lab workstations across <strong>24 robot platforms</strong>. Across eight scenes, a blind VLM judge separates real and rendered single frames near random chance, and an unmodified real-world π<sub>0.5</sub> policy <a class="cite" href="#ref-13">[13]</a> executes multi-cup stacking zero-shot inside a rebuilt bimanual twin.</p>
+  <p>Because Narcissus generates simulation code instead of training a workstation-specific neural model, the same harness generalizes across <strong>24 robot platforms</strong>—including single-arm, bimanual, mobile, and humanoid robots from both public datasets and lab captures.</p>
+  <p>To test visual realism without any neural or diffusion renderer, we ran a <strong>blind VLM test</strong>: showing randomized single real and rendered frames across eight scenes to a vision-language model with no labels. The judge classified real vs. simulated frames at <strong>53% accuracy</strong> (nearly indistinguishable from 50% random guessing). To verify policy compatibility, we also ran an unmodified real-world <strong>π<sub>0.5</sub></strong> vision-language-action policy <a class="cite" href="#ref-13">[13]</a> zero-shot inside a newly rebuilt bimanual twin, where it completed multi-cup stacking without any fine-tuning.</p>
 
   <div class="wide films demo-grid demo-grid-three">
     <figure>
@@ -309,7 +315,8 @@
 
   <!-- 5.3 AGENT EVOLUTION: 120/120 NVIDIA EYE -->
   <h3 id="eye" class="subtag">Agent Evolution In The Twin: 120/120 NVIDIA Eye</h3>
-  <p>Inside fast batched physics, a coding agent evolves a single bimanual program on the YAM tile domain from failure logs without updating model weights. Distilling five general rules lifts full-board NVIDIA Eye completion from 51 to <strong>120/120</strong> with zero stray tiles on the simulated RGB-D twin, and a pure-RGB camera-only twin completes the full board through the same loop.</p>
+  <p>Because physics is decoupled from offline rendering, batched GPU simulation runs up to <strong>49.5× real time</strong> across 1,024 parallel boards—giving coding agents a fast gym to iterate on complex controllers. On the 120-tile NVIDIA Eye benchmark, a coding agent starts from a basic controller (completing 51/120 tiles) and iteratively inspects physics failure logs to distill five general control rules, without updating any model weights.</p>
+  <p>Those five rules lift completion from <strong>51 to 120/120</strong> with zero stray tiles left on the board. The same closed-loop workflow succeeds both on a simulated RGB-D twin and on a pure-RGB camera-only twin.</p>
 
   <figure class="film-one">
     <video preload="none" muted loop playsinline controls poster="media/posters/nvidia_eye_120_perimeter_800x.jpg" style="aspect-ratio:2 / 1;object-fit:cover;background:#000" data-film>
@@ -387,13 +394,13 @@
 
   <!-- 5.5 REAL-FEEDBACK ALIGNMENT, COMPARISON & 6 PHYSICAL LAYOUTS -->
   <h3 id="sim2real-alignment" class="subtag">Real-to-Sim <em>for</em> Sim-to-Real: Closing The Physical Gap</h3>
-  <p>A digital twin only pays off when rehearsal inside it transfers onto real hardware. Replaying recorded motor commands back through our YAM twin exposes hidden arm and gripper mismatches: an uncalibrated twin misses the grasp completely, while refitting the arm model from real feedback brings simulated landing close to the arm’s physical repeatability.</p>
+  <p>A digital twin only pays off when controllers developed inside it actually work on physical hardware. Replaying identical recorded motor commands through simulation immediately exposes hidden arm, gripper, and visual mismatches: a nominal simulator built without our harness and calibration misses the grasp completely (110&nbsp;mm off target), whereas refitting the twin from real execution logs brings simulated tile landing within 4.1&nbsp;mm—close to the physical arm’s 3.5&nbsp;mm repeatability.</p>
 
   <figure class="wide">
     <video autoplay muted loop playsinline controls preload="metadata" poster="media/posters/real_vs_bare_vs_aligned_replay.jpg?v=12" style="aspect-ratio:10 / 3;width:100%;display:block;border-radius:10px;background:#111;object-fit:contain" data-film>
       <source src="media/real_vs_bare_vs_aligned_replay.mp4?v=12" type="video/mp4">
     </video>
-    <figcaption><strong>Identical real motor commands replayed side by side (1.8×):</strong> Real physical robot (left), uncalibrated nominal twin before real-feedback alignment (middle), and Narcissus aligned twin (right).</figcaption>
+    <figcaption><strong>Identical real motor commands replayed side by side (1.8×):</strong> Physical YAM robot (left), bare uncalibrated twin built without our harness (middle, missing cables and missing the grasp), and the Narcissus aligned twin after real-feedback calibration (right).</figcaption>
   </figure>
 
   <figure class="wide">
@@ -504,7 +511,8 @@
 
   <!-- 5.6 PAIRED FRESH-SESSION ABLATION -->
   <h3 id="cold-ablation" class="subtag">Fresh-Session Harness Ablation</h3>
-  <p>To separate our public harness from the base model, we gave two fresh instances of <strong>GPT-6.2 Astra</strong> identical YAM inputs (video, joint logs, and robot meshes) with no prior calibration—one running bare and one equipped with our harness. The bare run took physics and visual shortcuts (grasp welds, gravity off, flat pasted textures); the harness run improved alignment and tabletop fidelity, passed every physics and readiness check, and was unanimously preferred in blind pairwise VLM judging.</p>
+  <p>How much of the reconstruction quality comes from our open-source harness versus the underlying coding model? To isolate the harness’s contribution, we gave two brand-new sessions of the same coding model (<strong>GPT-6.2 Astra</strong>) identical YAM workstation inputs—camera video, joint logs, and robot meshes—with no prior calibration data.</p>
+  <p>Without the harness, the bare agent took visual and physical shortcuts (rigid grasp welds, gravity disabled, flat pasted textures, and missing wrist cables) and failed all <strong>5 automated readiness checks</strong> (gravity, friction grasp, arm alignment, visual/cable fidelity, and replay stability). Equipped with the Narcissus harness, a fresh session passed 5/5 checks, reduced arm alignment error (4.5 → 3.0&nbsp;px), raised tabletop fidelity (16.4 → 22.2&nbsp;dB PSNR), and won 14/14 blind pairwise visual comparisons across two VLM judges.</p>
 
   <figure class="wide">
     <img src="media/real2sim_gpt62_ablation_compare.png?v=11" alt="Real YAM camera compared against bare coding agent without harness and the same agent with the Narcissus harness" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 4px 18px rgba(0,0,0,0.08)">
